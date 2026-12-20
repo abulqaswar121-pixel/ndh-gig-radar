@@ -85,7 +85,7 @@ export function GigCard({ gig, now, currency, onUnlock, onSelect }: Props) {
           {gig.techStack.map((t) => (
             <li
               key={t}
-              className="rounded border border-cyan-300/10 bg-cyan-300/[.06] px-2 py-0.5 text-xs text-cyan-100/90"
+              className="rounded border border-tech/15 bg-tech/[.06] px-2 py-0.5 text-xs text-tech"
             >
               {t}
             </li>

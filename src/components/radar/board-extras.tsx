@@ -4,7 +4,7 @@ import { ArrowRight, Bell, Radio, ShieldCheck, Zap } from "lucide-react";
 import { LiveDot } from "./radar-mark";
 import { relativeTime, type Gig } from "@/lib/gigs";
 
-const SOURCES = ["Reddit · r/forhire", "RemoteOK", "Contra", "Freelancer", "Webflow Experts"];
+const SOURCES = ["Contra", "RemoteOK", "Reddit · r/forhire", "Freelancer", "Webflow Experts"];
 const ECOSYSTEM = [
   { name: "NDH Agency", href: "https://agency.ndhnet.com", mark: "A" },
   { name: "NDH Academy", href: "https://academy.ndhnet.com", mark: "↗" },
@@ -27,7 +27,7 @@ export function LiveSources({
     ? "Sync paused"
     : `Synced ${relativeTime(new Date(fetchedAt).toISOString(), now)}`;
   return (
-    <div className="border-b border-border bg-[#0d131d]">
+    <div className="border-b border-border bg-[#0B192C]">
       <div className="mx-auto flex max-w-7xl items-center gap-4 overflow-hidden px-4 py-3 sm:px-6">
         <span className="flex shrink-0 items-center gap-2 font-mono text-[10px] font-semibold tracking-[.16em] text-success uppercase">
           <Radio className="size-3.5" /> Live feed sources
@@ -218,10 +218,10 @@ export function AgencyBanner() {
         href="https://agency.ndhnet.com"
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex flex-col gap-4 rounded-xl border border-cyan-400/20 bg-[linear-gradient(100deg,rgba(34,211,238,.07),rgba(15,23,42,.18))] p-5 transition hover:border-cyan-300/40 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+        className="group flex flex-col gap-4 rounded-xl border border-tech/20 bg-[linear-gradient(100deg,rgba(34,211,238,.07),rgba(15,23,42,.18))] p-5 transition hover:border-tech/40 sm:flex-row sm:items-center sm:justify-between sm:p-6"
       >
         <div>
-          <p className="font-mono text-[10px] tracking-[.15em] text-cyan-300 uppercase">
+          <p className="font-mono text-[10px] tracking-[.15em] text-tech uppercase">
             For teams & founders
           </p>
           <h2 className="mt-2 text-base font-semibold sm:text-lg">
@@ -232,7 +232,7 @@ export function AgencyBanner() {
             payments.
           </p>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-cyan-300">
+        <span className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-tech">
           Explore NDH Agency{" "}
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
         </span>

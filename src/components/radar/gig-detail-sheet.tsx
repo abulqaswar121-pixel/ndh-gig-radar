@@ -114,12 +114,12 @@ export function GigDetailSheet({
               ))}
             </ul>
           </section>
-          <section className="rounded-lg border border-cyan-400/20 bg-cyan-400/[.04] p-4">
+          <section className="rounded-lg border border-tech/20 bg-tech/[.04] p-4">
             <p className="flex items-center gap-2 text-sm font-medium">
-              <GraduationCap className="size-4 text-cyan-300" /> Missing a tool for this job?
+              <GraduationCap className="size-4 text-tech" /> Missing a tool for this job?
             </p>
             <a
-              className="mt-2 inline-flex items-center gap-1 text-sm text-cyan-300 hover:text-cyan-200"
+              className="mt-2 inline-flex items-center gap-1 text-sm text-tech hover:text-tech"
               href="https://academy.ndhnet.com"
               target="_blank"
               rel="noopener noreferrer"

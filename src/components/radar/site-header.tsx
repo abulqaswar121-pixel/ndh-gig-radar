@@ -10,7 +10,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { useAuth } from "@/hooks/use-auth";
-import { LiveDot, RadarMark } from "./radar-mark";
+import { LiveDot, NdhGatewayMark, SectorSignalMark } from "./radar-mark";
 
 type Props = {
   onPostGig: () => void;
@@ -66,7 +66,7 @@ export function SiteHeader({ onPostGig, onUpgrade, onAuth, currency, onCurrencyC
 
   return (
     <>
-      <div className="border-b border-border/70 bg-[#080c12] px-4 py-1.5 sm:px-6">
+      <div className="border-b border-border/70 bg-[#071224] px-4 py-1.5 sm:px-6">
         <div className="mx-auto max-w-7xl">
           <a
             href="https://ndhnet.com"
@@ -81,22 +81,31 @@ export function SiteHeader({ onPostGig, onUpgrade, onAuth, currency, onCurrencyC
       </div>
       <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-xl">
         <div className="mx-auto flex min-h-[70px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
-          <a href="/" className="flex min-w-0 items-center gap-3" aria-label="NDH Radar home">
-            <span className="relative grid size-10 shrink-0 place-items-center rounded-xl border border-emerald-400/20 bg-[linear-gradient(145deg,#123b32,#14202a)] shadow-[0_0_26px_-12px_rgba(52,211,153,.6)]">
-              <span className="font-mono text-[11px] font-bold tracking-tight text-emerald-100">
-                NDH
-              </span>
-              <span className="absolute -right-1.5 -bottom-1.5 grid size-5 place-items-center rounded-full border-2 border-background bg-emerald-400 text-[#07110e] shadow-[0_0_12px_rgba(52,211,153,.65)]">
-                <RadarMark className="size-3" />
+          <a
+            href="/"
+            className="flex min-w-0 items-center gap-2.5 sm:gap-3"
+            aria-label="NDH Radar home"
+          >
+            <span className="relative grid size-[42px] shrink-0 place-items-center rounded-[11px] border border-tech/25 bg-[#091B3F] shadow-[0_8px_24px_-14px_rgba(6,182,212,.42)]">
+              <NdhGatewayMark className="size-[27px] text-cyan-100" />
+              <span className="absolute -right-[6px] -bottom-[5px] grid size-5 place-items-center rounded-full border border-white bg-white text-[#0A1A30] shadow-[0_2px_8px_rgba(0,0,0,.35)]">
+                <SectorSignalMark className="size-[15px]" />
               </span>
             </span>
             <span className="min-w-0">
-              <span className="block truncate font-mono text-[9px] font-medium tracking-[.19em] text-muted-foreground">
-                NAJEEB DIGITAL HUB
+              <span className="flex items-center gap-2">
+                <span className="truncate font-mono text-[8px] font-medium tracking-[.16em] text-muted-foreground sm:tracking-[.2em]">
+                  NAJEEB DIGITAL HUB
+                </span>
+                <span className="shrink-0 rounded-full border border-tech/20 bg-tech/[.06] px-1.5 py-0.5 font-mono text-[8px] tracking-[.12em] text-tech">
+                  LIVE GIGS
+                </span>
               </span>
               <span className="mt-0.5 flex items-center gap-2">
-                <strong className="text-[15px] font-semibold tracking-[.1em]">NDH RADAR</strong>
-                <span className="flex items-center gap-1.5 rounded-full border border-success/25 bg-success/5 px-2 py-0.5 font-mono text-[9px] tracking-[.12em] text-success">
+                <strong className="text-[14px] font-extrabold tracking-[.1em] text-foreground">
+                  NDH RADAR
+                </strong>
+                <span className="flex items-center gap-1.5 font-mono text-[9px] font-medium tracking-[.1em] text-success">
                   <LiveDot /> LIVE FEED
                 </span>
               </span>
@@ -144,7 +153,9 @@ export function SiteHeader({ onPostGig, onUpgrade, onAuth, currency, onCurrencyC
             )}
           </nav>
           <div className="flex items-center gap-2 xl:hidden">
-            <CurrencySelect />
+            <span className="hidden sm:inline-flex">
+              <CurrencySelect />
+            </span>
             <Button
               variant="outline"
               size="icon-sm"

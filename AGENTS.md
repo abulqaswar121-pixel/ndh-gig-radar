@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The Pro paywall is enforced in the database: the board reads gigs only through the `list_gigs()` function, which blanks the description and apply link of locked gigs. Never read locked fields another way or decide locking in the browser. Why: browser-side checks can be bypassed.
+- `profiles.is_pro` and `pro_expires_at` are not writable by signed-in users; only trusted server code (a verified payment webhook) may set them. Why: users must not grant themselves Pro.
+- Board UI lives in `src/components/radar/`; filter, stats and time logic is pure code in `src/lib/gigs.ts` with tests in `src/test/gigs.test.ts`. Board filters live in the URL search params.

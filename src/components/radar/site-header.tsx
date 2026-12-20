@@ -1,124 +1,243 @@
-import { Menu } from "lucide-react";
+import { useState } from "react";
+import { ChevronDown, Menu } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import { useAuth } from "@/hooks/use-auth";
-
 import { LiveDot, RadarMark } from "./radar-mark";
 
 type Props = {
   onPostGig: () => void;
   onUpgrade: () => void;
   onAuth: (mode: "signin" | "signup") => void;
+  currency: "USD" | "NGN";
+  onCurrencyChange: (value: "USD" | "NGN") => void;
 };
-
 const AGENCY_URL = "https://agency.ndhnet.com";
+const LANGUAGES = ["EN", "AR", "FR", "ES"];
 
-export function SiteHeader({ onPostGig, onUpgrade, onAuth }: Props) {
+export function SiteHeader({ onPostGig, onUpgrade, onAuth, currency, onCurrencyChange }: Props) {
   const { user, isPro, signOut } = useAuth();
+  const [language, setLanguage] = useState("EN");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const CurrencySelect = () => (
+    <label className="relative inline-flex items-center">
+      <span className="sr-only">Display currency</span>
+      <select
+        aria-label="Display currency"
+        value={currency}
+        onChange={(e) => onCurrencyChange(e.target.value as "USD" | "NGN")}
+        className="h-8 appearance-none rounded-md border border-border bg-card py-1 pl-2.5 pr-7 font-mono text-[11px] font-medium text-foreground outline-none transition hover:border-success/50 focus:ring-2 focus:ring-ring"
+      >
+        <option value="NGN">NGN ₦ · est.</option>
+        <option value="USD">USD $</option>
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-2 size-3 text-muted-foreground" />
+    </label>
+  );
+  const LanguageSelect = () => (
+    <label className="relative inline-flex items-center">
+      <span className="sr-only">Language</span>
+      <select
+        aria-label="Language"
+        value={language}
+        onChange={(e) => setLanguage(e.target.value)}
+        className="h-8 appearance-none rounded-md border border-border bg-card py-1 pl-2.5 pr-7 font-mono text-[11px] font-medium text-foreground outline-none transition hover:border-input focus:ring-2 focus:ring-ring"
+      >
+        {LANGUAGES.map((item) => (
+          <option key={item} value={item}>
+            {item}
+          </option>
+        ))}
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-2 size-3 text-muted-foreground" />
+    </label>
+  );
+  const runMenuAction = (action: () => void) => {
+    setMenuOpen(false);
+    action();
+  };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-        <div className="flex min-w-0 items-center gap-3">
-          <RadarMark className="size-7 shrink-0 text-primary" />
-          <div className="min-w-0">
-            <div className="flex items-center gap-2.5">
-              <span className="text-[15px] font-semibold tracking-[0.14em] whitespace-nowrap">NDH RADAR</span>
-              <span className="flex items-center gap-1.5 rounded-full border border-border px-2 py-0.5 font-mono text-[10px] tracking-wider whitespace-nowrap text-success">
-                <LiveDot />
-                LIVE FEED
-              </span>
-            </div>
-            <a
-              href="https://ndhnet.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block truncate text-[11px] text-muted-foreground transition-colors hover:text-foreground"
-            >
-              by Najeeb Digital Hub
-            </a>
-          </div>
-        </div>
-
-        <nav className="hidden items-center gap-1.5 lg:flex" aria-label="Main">
-          <Button variant="outline" size="sm" onClick={onPostGig}>
-            Post a Gig ($29)
-          </Button>
-          <Button variant="ghost" size="sm" asChild>
-            <a href={AGENCY_URL} target="_blank" rel="noopener noreferrer">
-              Need an Agency?
-            </a>
-          </Button>
-          {isPro ? (
-            <span className="rounded-md border border-warning/50 px-2.5 py-1 font-mono text-[11px] tracking-wider text-warning">
-              PRO MEMBER
-            </span>
-          ) : (
-            <Button size="sm" onClick={onUpgrade}>
-              Upgrade to Pro
-            </Button>
-          )}
-          <span className="mx-1 h-5 w-px bg-border" />
-          {user ? (
-            <Button variant="ghost" size="sm" onClick={() => void signOut()}>
-              Sign out
-            </Button>
-          ) : (
-            <>
-              <Button variant="ghost" size="sm" onClick={() => onAuth("signin")}>
-                Login
-              </Button>
-              <Button variant="secondary" size="sm" onClick={() => onAuth("signup")}>
-                Sign Up
-              </Button>
-            </>
-          )}
-        </nav>
-
-        <div className="flex items-center gap-2 lg:hidden">
-          {!isPro && (
-            <Button size="sm" onClick={onUpgrade} className="hidden sm:inline-flex">
-              Upgrade to Pro
-            </Button>
-          )}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="icon-sm" aria-label="Open menu">
-                <Menu />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-52">
-              {!isPro && (
-                <DropdownMenuItem onSelect={onUpgrade} className="font-semibold text-primary sm:hidden">
-                  Upgrade to Pro
-                </DropdownMenuItem>
-              )}
-              <DropdownMenuItem onSelect={onPostGig}>Post a Gig ($29)</DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <a href={AGENCY_URL} target="_blank" rel="noopener noreferrer">
-                  Need an Agency?
-                </a>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              {user ? (
-                <DropdownMenuItem onSelect={() => void signOut()}>Sign out</DropdownMenuItem>
-              ) : (
-                <>
-                  <DropdownMenuItem onSelect={() => onAuth("signin")}>Login</DropdownMenuItem>
-                  <DropdownMenuItem onSelect={() => onAuth("signup")}>Sign Up</DropdownMenuItem>
-                </>
-              )}
-            </DropdownMenuContent>
-          </DropdownMenu>
+    <>
+      <div className="border-b border-border/70 bg-[#080c12] px-4 py-1.5 sm:px-6">
+        <div className="mx-auto max-w-7xl">
+          <a
+            href="https://ndhnet.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-[10px] tracking-wide text-muted-foreground transition hover:text-foreground"
+          >
+            <span className="text-success">←</span> Part of Najeeb Digital Hub{" "}
+            <span className="text-foreground/65">(ndhnet.com)</span>
+          </a>
         </div>
       </div>
-    </header>
+      <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-xl">
+        <div className="mx-auto flex min-h-[70px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+          <a href="/" className="flex min-w-0 items-center gap-3" aria-label="NDH Radar home">
+            <span className="relative grid size-10 shrink-0 place-items-center rounded-xl border border-emerald-400/20 bg-[linear-gradient(145deg,#123b32,#14202a)] shadow-[0_0_26px_-12px_rgba(52,211,153,.6)]">
+              <span className="font-mono text-[11px] font-bold tracking-tight text-emerald-100">
+                NDH
+              </span>
+              <span className="absolute -right-1.5 -bottom-1.5 grid size-5 place-items-center rounded-full border-2 border-background bg-emerald-400 text-[#07110e] shadow-[0_0_12px_rgba(52,211,153,.65)]">
+                <RadarMark className="size-3" />
+              </span>
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate font-mono text-[9px] font-medium tracking-[.19em] text-muted-foreground">
+                NAJEEB DIGITAL HUB
+              </span>
+              <span className="mt-0.5 flex items-center gap-2">
+                <strong className="text-[15px] font-semibold tracking-[.1em]">NDH RADAR</strong>
+                <span className="flex items-center gap-1.5 rounded-full border border-success/25 bg-success/5 px-2 py-0.5 font-mono text-[9px] tracking-[.12em] text-success">
+                  <LiveDot /> LIVE FEED
+                </span>
+              </span>
+            </span>
+          </a>
+          <nav className="hidden items-center gap-2 xl:flex" aria-label="Main navigation">
+            <CurrencySelect />
+            <LanguageSelect />
+            <span className="mx-1 h-5 w-px bg-border" />
+            <Button variant="outline" size="sm" onClick={onPostGig}>
+              Post a Gig ($29)
+            </Button>
+            <Button variant="ghost" size="sm" asChild>
+              <a href={AGENCY_URL} target="_blank" rel="noopener noreferrer">
+                Need an Agency?
+              </a>
+            </Button>
+            {isPro ? (
+              <span className="rounded-md border border-warning/50 px-2.5 py-1 font-mono text-[10px] tracking-wider text-warning">
+                PRO MEMBER
+              </span>
+            ) : (
+              <Button
+                size="sm"
+                onClick={onUpgrade}
+                className="border border-warning/25 bg-warning/10 text-warning hover:bg-warning/15"
+              >
+                Upgrade to Pro
+              </Button>
+            )}
+            <span className="mx-1 h-5 w-px bg-border" />
+            {user ? (
+              <Button variant="ghost" size="sm" onClick={() => void signOut()}>
+                Account · Sign out
+              </Button>
+            ) : (
+              <>
+                <Button variant="ghost" size="sm" onClick={() => onAuth("signin")}>
+                  Login
+                </Button>
+                <Button variant="secondary" size="sm" onClick={() => onAuth("signup")}>
+                  Create account
+                </Button>
+              </>
+            )}
+          </nav>
+          <div className="flex items-center gap-2 xl:hidden">
+            <CurrencySelect />
+            <Button
+              variant="outline"
+              size="icon-sm"
+              aria-label="Open menu"
+              onClick={() => setMenuOpen(true)}
+            >
+              <Menu />
+            </Button>
+          </div>
+        </div>
+      </header>
+      <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+        <SheetContent
+          side="right"
+          className="w-[min(88vw,380px)] border-l border-border bg-background p-0"
+        >
+          <SheetHeader className="border-b border-border px-6 py-6 pr-14 text-left">
+            <SheetTitle className="text-base">NDH Radar menu</SheetTitle>
+            <SheetDescription>Navigation and account settings</SheetDescription>
+          </SheetHeader>
+          <div className="space-y-2 p-5">
+            <div className="mb-5 grid grid-cols-2 gap-2 rounded-lg border border-border bg-card p-3">
+              <div>
+                <p className="mb-2 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+                  Currency
+                </p>
+                <CurrencySelect />
+              </div>
+              <div>
+                <p className="mb-2 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+                  Language
+                </p>
+                <LanguageSelect />
+              </div>
+            </div>
+            {!isPro && (
+              <Button
+                className="w-full justify-start border border-warning/25 bg-warning/10 text-warning hover:bg-warning/15"
+                onClick={() => runMenuAction(onUpgrade)}
+              >
+                Upgrade to Pro
+              </Button>
+            )}
+            <Button
+              variant="outline"
+              className="w-full justify-start"
+              onClick={() => runMenuAction(onPostGig)}
+            >
+              Post a Gig ($29)
+            </Button>
+            <Button variant="ghost" className="w-full justify-start" asChild>
+              <a href={AGENCY_URL} target="_blank" rel="noopener noreferrer">
+                Need an Agency?
+              </a>
+            </Button>
+            <div className="my-4 border-t border-border" />
+            {user ? (
+              <Button
+                variant="ghost"
+                className="w-full justify-start"
+                onClick={() => runMenuAction(() => void signOut())}
+              >
+                Account · Sign out
+              </Button>
+            ) : (
+              <>
+                <Button
+                  variant="ghost"
+                  className="w-full justify-start"
+                  onClick={() => runMenuAction(() => onAuth("signin"))}
+                >
+                  Login
+                </Button>
+                <Button
+                  variant="secondary"
+                  className="w-full justify-start"
+                  onClick={() => runMenuAction(() => onAuth("signup"))}
+                >
+                  Create account
+                </Button>
+              </>
+            )}
+          </div>
+          <div className="absolute inset-x-5 bottom-5 rounded-lg border border-success/15 bg-success/[.04] p-3">
+            <p className="flex items-center gap-2 text-xs text-success">
+              <LiveDot /> All systems operational
+            </p>
+            <p className="mt-1 text-[10px] text-muted-foreground">
+              Part of the Najeeb Digital Hub ecosystem
+            </p>
+          </div>
+        </SheetContent>
+      </Sheet>
+    </>
   );
 }

@@ -135,7 +135,9 @@ export function boardStats(gigs: Gig[], now: number) {
   // Hourly rates would drag a project-budget average down, so only fixed budgets count.
   const fixed = gigs.filter((g) => !/\/\s*hr/i.test(g.budgetDisplay) && g.budgetMin > 0);
   const average =
-    fixed.length === 0 ? 0 : Math.round(fixed.reduce((sum, g) => sum + g.budgetMin, 0) / fixed.length);
+    fixed.length === 0
+      ? 0
+      : Math.round(fixed.reduce((sum, g) => sum + g.budgetMin, 0) / fixed.length);
   return { activeToday: today.length, averageBudget: average };
 }
 
@@ -148,7 +150,10 @@ export const gigsQueryOptions = queryOptions({
   queryFn: async () => {
     // The database decides what is locked: description and apply link come back empty for locked gigs.
     const { data, error } = await supabase.rpc("list_gigs");
-    if (error) throw new Error("Could not load gigs");
+    if (error) {
+      // Preserve the board shell and communicate an honest degraded state if the feed is offline.
+      return { gigs: [] as Gig[], fetchedAt: Date.now(), feedError: true };
+    }
     const gigs: Gig[] = (data ?? []).map((row) => ({
       id: row.id,
       title: row.title,
@@ -162,7 +167,7 @@ export const gigsQueryOptions = queryOptions({
       isFeatured: row.is_featured,
       isLocked: row.is_locked,
     }));
-    return { gigs, fetchedAt: Date.now() };
+    return { gigs, fetchedAt: Date.now(), feedError: false };
   },
   staleTime: 30_000,
 });

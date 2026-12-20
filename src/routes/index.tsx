@@ -3,6 +3,13 @@ import { createFileRoute, useRouter, type ErrorComponentProps } from "@tanstack/
 import { useEffect, useMemo, useState } from "react";
 
 import { AuthDialog, type AuthMode } from "@/components/radar/auth-dialog";
+import {
+  AgencyBanner,
+  EcosystemStrip,
+  LiveSources,
+  ProProof,
+} from "@/components/radar/board-extras";
+import { GigDetailSheet } from "@/components/radar/gig-detail-sheet";
 import { GigCard } from "@/components/radar/gig-card";
 import { GigFilters } from "@/components/radar/gig-filters";
 import { Hero } from "@/components/radar/hero";
@@ -40,7 +47,9 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
   errorComponent: BoardError,
-  notFoundComponent: () => <p className="p-10 text-center text-muted-foreground">Page not found.</p>,
+  notFoundComponent: () => (
+    <p className="p-10 text-center text-muted-foreground">Page not found.</p>
+  ),
 });
 
 function BoardError({ reset }: ErrorComponentProps) {
@@ -83,6 +92,8 @@ function Index() {
   }, []);
 
   const [dialog, setDialog] = useState<OpenDialog>(null);
+  const [currency, setCurrency] = useState<"USD" | "NGN">("USD");
+  const [selectedGig, setSelectedGig] = useState<(typeof data.gigs)[number] | null>(null);
   const [authMode, setAuthMode] = useState<AuthMode>("signin");
   const openAuth = (mode: AuthMode) => {
     setAuthMode(mode);
@@ -105,10 +116,26 @@ function Index() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader onPostGig={() => setDialog("post")} onUpgrade={() => setDialog("upgrade")} onAuth={openAuth} />
+      <SiteHeader
+        onPostGig={() => setDialog("post")}
+        onUpgrade={() => setDialog("upgrade")}
+        onAuth={openAuth}
+        currency={currency}
+        onCurrencyChange={setCurrency}
+      />
 
       <main className="flex-1">
-        <Hero activeToday={stats.activeToday} averageBudget={stats.averageBudget} fetchedAt={data.fetchedAt} now={now} />
+        <LiveSources feedError={data.feedError} fetchedAt={data.fetchedAt} now={now} />
+        <EcosystemStrip />
+        <Hero
+          activeToday={stats.activeToday}
+          averageBudget={stats.averageBudget}
+          fetchedAt={data.fetchedAt}
+          now={now}
+          currency={currency}
+          feedError={data.feedError}
+        />
+        <ProProof gigs={data.gigs} now={now} feedError={data.feedError} />
 
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[300px_minmax(0,1fr)]">
           <aside className="lg:sticky lg:top-20 lg:self-start">
@@ -129,25 +156,57 @@ function Index() {
 
             {visible.length === 0 ? (
               <div className="rounded-lg border border-dashed border-border p-10 text-center">
-                <p className="font-medium">No gigs match these filters.</p>
-                <p className="mt-1 text-sm text-muted-foreground">Try a wider budget or a longer time window.</p>
+                <p className="font-medium">
+                  {data.feedError
+                    ? "Live gigs are temporarily unavailable."
+                    : "No gigs match these filters."}
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {data.feedError
+                    ? "The feed connection is retrying automatically. Please check back shortly."
+                    : "Try a wider budget or a longer time window."}
+                </p>
               </div>
             ) : (
               <div className="space-y-3">
                 {visible.map((gig) => (
-                  <GigCard key={gig.id} gig={gig} now={now} onUnlock={() => setDialog("upgrade")} />
+                  <GigCard
+                    key={gig.id}
+                    gig={gig}
+                    now={now}
+                    currency={currency}
+                    onUnlock={() => setDialog("upgrade")}
+                    onSelect={() => setSelectedGig(gig)}
+                  />
                 ))}
               </div>
             )}
           </section>
         </div>
+        <AgencyBanner />
       </main>
 
       <SiteFooter />
+      <GigDetailSheet
+        gig={selectedGig}
+        currency={currency}
+        onOpenChange={(open) => {
+          if (!open) setSelectedGig(null);
+        }}
+      />
 
-      <UpgradeDialog open={dialog === "upgrade"} onOpenChange={closeOn("upgrade")} onNeedAccount={() => openAuth("signup")} />
+      <UpgradeDialog
+        open={dialog === "upgrade"}
+        onOpenChange={closeOn("upgrade")}
+        onNeedAccount={() => openAuth("signup")}
+      />
       <PostGigDialog open={dialog === "post"} onOpenChange={closeOn("post")} />
-      <AuthDialog open={dialog === "auth"} mode={authMode} onModeChange={setAuthMode} onOpenChange={closeOn("auth")} />
+      <AuthDialog
+        open={dialog === "auth"}
+        mode={authMode}
+        onModeChange={setAuthMode}
+        onOpenChange={closeOn("auth")}
+      />
     </div>
   );
 }

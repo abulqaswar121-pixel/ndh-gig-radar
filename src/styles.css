@@ -119,7 +119,8 @@
   --sidebar-accent-foreground: var(--accent-foreground);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
-  --shadow-featured: 0 0 0 1px color-mix(in oklab, var(--warning) 55%, transparent),
+  --shadow-featured:
+    0 0 0 1px color-mix(in oklab, var(--warning) 55%, transparent),
     0 12px 40px -18px color-mix(in oklab, var(--warning) 45%, transparent);
 }
 
@@ -132,5 +133,25 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+  }
+}
+
+@keyframes source-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.source-track {
+  animation: source-marquee 34s linear infinite;
+}
+.source-marquee:hover .source-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .source-track {
+    animation: none;
   }
 }

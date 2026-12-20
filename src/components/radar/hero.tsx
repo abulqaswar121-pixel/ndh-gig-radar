@@ -1,19 +1,30 @@
 import { relativeTime } from "@/lib/gigs";
 
-type Props = { activeToday: number; averageBudget: number; fetchedAt: number; now: number };
+type Props = {
+  activeToday: number;
+  averageBudget: number;
+  fetchedAt: number;
+  now: number;
+  currency: "USD" | "NGN";
+  feedError: boolean;
+};
 
-export function Hero({ activeToday, averageBudget, fetchedAt, now }: Props) {
+export function Hero({ activeToday, averageBudget, fetchedAt, now, currency, feedError }: Props) {
+  const averageDisplay =
+    currency === "NGN"
+      ? `₦${Math.round(averageBudget * 1500).toLocaleString("en-NG")}`
+      : `$${averageBudget.toLocaleString("en-US")}`;
   const stats = [
     { label: "Total Active Gigs Today", value: String(activeToday) },
-    { label: "Average Budget", value: `$${averageBudget.toLocaleString("en-US")}` },
+    { label: "Average Budget", value: averageDisplay },
     {
       label: "Last Synced",
-      value: relativeTime(new Date(fetchedAt).toISOString(), now),
+      value: feedError ? "Connection issue" : relativeTime(new Date(fetchedAt).toISOString(), now),
     },
   ];
 
   return (
-    <section className="border-b border-border">
+    <section className="relative overflow-hidden border-b border-border bg-[radial-gradient(ellipse_at_20%_0%,rgba(16,185,129,.09),transparent_45%)]">
       <div className="mx-auto max-w-7xl px-4 pt-10 pb-8 sm:px-6 sm:pt-14">
         <h1 className="max-w-3xl text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-[2.6rem]">
           Real-Time Global Web Design &amp; AI-Builder Gigs.
@@ -33,6 +44,11 @@ export function Hero({ activeToday, averageBudget, fetchedAt, now }: Props) {
             </div>
           ))}
         </dl>
+        {currency === "NGN" && (
+          <p className="mt-2 text-right font-mono text-[10px] text-muted-foreground">
+            Approximate conversion · ₦1,500 per USD
+          </p>
+        )}
       </div>
     </section>
   );

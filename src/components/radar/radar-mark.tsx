@@ -1,23 +1,11 @@
+import ndhLogo from "@/assets/ndh-family-logo.webp.asset.json";
+
 type MarkProps = { className?: string | undefined };
 
 /** Compact gateway monogram used by the Najeeb Digital Hub family lockup. */
 export function NdhGatewayMark({ className }: MarkProps) {
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
-      <path
-        d="M5.5 27V13.5L16 5l10.5 8.5V27"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M11 27V17.5a5 5 0 0 1 10 0V27M8.5 27h15"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-      <path d="M16 9.5v2.25" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
+    <img src={ndhLogo.url} className={className} alt="" aria-hidden="true" width={512} height={508} fetchPriority="high" />
   );
 }
 

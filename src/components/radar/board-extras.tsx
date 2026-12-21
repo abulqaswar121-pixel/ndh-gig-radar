@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { ArrowRight, Bell, Radio, ShieldCheck, Zap } from "lucide-react";
 
-import { LiveDot } from "./radar-mark";
 import { relativeTime, type Gig } from "@/lib/gigs";
 
-const SOURCES = ["Contra", "RemoteOK", "Reddit · r/forhire", "Freelancer", "Webflow Experts"];
+const SOURCES = ["Contra", "RemoteOK", "Reddit · r/forhire", "Freelancer", "Direct Client"];
 const ECOSYSTEM = [
   { name: "NDH Agency", href: "https://agency.ndhnet.com", mark: "A" },
   { name: "NDH Academy", href: "https://academy.ndhnet.com", mark: "↗" },
@@ -27,35 +26,24 @@ export function LiveSources({
     ? "Sync paused"
     : `Synced ${relativeTime(new Date(fetchedAt).toISOString(), now)}`;
   return (
-    <div className="border-b border-border bg-[#0B192C]">
-      <div className="mx-auto flex max-w-7xl items-center gap-4 overflow-hidden px-4 py-3 sm:px-6">
-        <span className="flex shrink-0 items-center gap-2 font-mono text-[10px] font-semibold tracking-[.16em] text-success uppercase">
-          <Radio className="size-3.5" /> Live feed sources
-        </span>
-        <div className="source-marquee min-w-0 flex-1 overflow-hidden">
-          <div className="source-track flex w-max items-center gap-3">
-            {[...SOURCES, ...SOURCES].map((source, i) => (
-              <span
-                key={`${source}-${i}`}
-                className="flex items-center gap-2 whitespace-nowrap rounded-full border border-border/80 bg-card/70 px-3 py-1.5 text-xs text-foreground/85"
-              >
-                <span>{source}</span>
-                <span
-                  className={`flex items-center gap-1.5 text-[10px] ${feedError ? "text-warning" : "text-success"}`}
-                >
-                  {feedError ? <span className="size-1.5 rounded-full bg-warning" /> : <LiveDot />}{" "}
-                  {syncLabel}
-                </span>
-              </span>
-            ))}
-          </div>
+    <div className="border-b border-border bg-card/60">
+      <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="flex items-center gap-2 font-mono text-[10px] tracking-[.13em] text-tech uppercase">
+            <Radio className="size-3.5" /> Platforms on the board
+          </span>
+          <span className="font-mono text-[10px] text-muted-foreground">
+            {feedError ? "Board connection unavailable" : `Board updated · ${syncLabel.replace("Synced ", "")}`}
+          </span>
         </div>
-        <span
-          className={`hidden shrink-0 items-center gap-1.5 font-mono text-[10px] md:flex ${feedError ? "text-warning" : "text-muted-foreground"}`}
-        >
-          <span className={`size-1.5 rounded-full ${feedError ? "bg-warning" : "bg-success"}`} />{" "}
-          {feedError ? "FEED OFFLINE" : "5 SOURCES ONLINE"}
-        </span>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {SOURCES.map((source) => (
+            <span key={source} className="rounded-md border border-border/80 bg-background/50 px-3 py-1.5 text-[11px] text-muted-foreground">
+              {source}
+            </span>
+          ))}
+        </div>
+        <p className="mt-2 text-[10px] text-muted-foreground">Source names identify listings, not partnerships or live connection status.</p>
       </div>
     </div>
   );
@@ -122,7 +110,7 @@ export function ProProof({
         <span className="truncate">{recent}</span>
       </div>
       <div className="grid gap-4 lg:grid-cols-[1fr_1.15fr]">
-        <article className="relative overflow-hidden rounded-xl border border-warning/25 bg-[linear-gradient(135deg,rgba(245,158,11,.08),transparent_70%)] p-5 sm:p-6">
+        <article className="relative overflow-hidden rounded-xl border border-warning/25 bg-warning/5 p-5 sm:p-6">
           <div className="absolute -right-8 -top-10 size-40 rounded-full border border-warning/10" />
           <div className="absolute -right-1 -top-3 size-24 rounded-full border border-warning/10" />
           <div className="relative flex items-start justify-between gap-4">
@@ -134,38 +122,30 @@ export function ProProof({
                 Speed is your unfair advantage.
               </h2>
               <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-                Applying within the first 12 hours yields a{" "}
-                <strong className="text-foreground">4.2× higher client response rate.</strong>
+                Free access opens after 12 hours. <strong className="text-foreground">Pro removes the wait</strong> so you can read the details and apply while a listing is fresh.
               </p>
             </div>
             <div className="relative grid size-[86px] shrink-0 place-items-center rounded-full border-[5px] border-warning/15 border-t-warning text-center sm:size-24">
-              <span className="font-mono text-2xl font-semibold text-warning">4.2×</span>
+              <span className="font-mono text-2xl font-semibold text-warning">12h</span>
             </div>
           </div>
-          <div className="mt-5 space-y-2">
-            <div className="flex justify-between text-[10px] text-muted-foreground">
-              <span>Within 12 hours</span>
-              <span>After 12 hours</span>
-            </div>
-            <div className="flex h-2 overflow-hidden rounded-full bg-muted">
-              <span className="w-[82%] rounded-full bg-gradient-to-r from-warning/70 to-warning" />
-            </div>
+          <div className="mt-5 grid grid-cols-2 gap-3 rounded-lg border border-warning/15 bg-background/40 p-3">
+            <div><p className="font-mono text-[10px] text-muted-foreground">FREE ACCESS</p><p className="mt-1 text-sm font-medium">After 12 hours</p></div>
+            <div><p className="font-mono text-[10px] text-warning">PRO ACCESS</p><p className="mt-1 text-sm font-medium">Without the wait</p></div>
           </div>
-          <p className="mt-3 text-[10px] text-muted-foreground">
-            Earlier applications get seen first. Upgrade for instant alerts.
-          </p>
+          <p className="mt-3 text-[10px] text-muted-foreground">No promise of replies or hires. You choose the opportunities that fit.</p>
         </article>
 
         <article className="rounded-xl border border-border bg-card p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="flex items-center gap-2 font-mono text-[10px] font-semibold tracking-[.16em] text-success uppercase">
-                <Bell className="size-3.5" /> Instant WhatsApp alerts
+                <Bell className="size-3.5" /> WhatsApp alerts · preview
               </p>
               <h2 className="mt-2 text-lg font-semibold">Your next gig, straight to WhatsApp.</h2>
             </div>
             <span className="rounded-full border border-success/25 bg-success/5 px-2.5 py-1 text-[10px] text-success">
-              PRO FEATURE
+              PLANNED FEATURE
             </span>
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -182,28 +162,27 @@ export function ProProof({
               </button>
             ))}
           </div>
-          <div className="mt-4 rounded-lg border border-[#17372e] bg-[#07140f] p-3.5">
-            <div className="mb-2 flex items-center gap-2 text-[10px] text-[#7f9a8e]">
+          <div className="mt-4 rounded-lg border border-success/20 bg-success/5 p-3.5">
+            <div className="mb-2 flex items-center gap-2 text-[10px] text-muted-foreground">
               <span className="grid size-5 place-items-center rounded-full bg-success/15 text-success">
                 N
               </span>{" "}
               NDH Radar Alerts <span className="ml-auto">now</span>
             </div>
-            <div className="max-w-[390px] rounded-lg rounded-tl-sm bg-[#10271e] px-3 py-2.5 text-xs leading-relaxed text-[#e1f2e8]">
+            <div className="max-w-[390px] rounded-lg rounded-tl-sm bg-success/10 px-3 py-2.5 text-xs leading-relaxed text-foreground">
               <p className="mb-1 font-semibold text-success">⚡ New {stack} opportunity</p>
               <p>
                 Landing page redesign for a growing SaaS team. Clear scope, direct client, flexible
                 start.
               </p>
-              <div className="mt-2 flex items-center justify-between gap-3 text-[10px] text-[#9db9a8]">
+              <div className="mt-2 flex items-center justify-between gap-3 text-[10px] text-muted-foreground">
                 <span>Budget · $1,200 fixed</span>
                 <span>Contra · 2m ago</span>
               </div>
             </div>
           </div>
           <p className="mt-2 flex items-center gap-1.5 text-[10px] text-muted-foreground">
-            <ShieldCheck className="size-3 text-success" /> Example alert preview · Pro members
-            receive matching opportunities instantly
+            <ShieldCheck className="size-3 text-success" /> Illustrative alert only · delivery is not connected yet
           </p>
         </article>
       </div>
@@ -218,7 +197,7 @@ export function AgencyBanner() {
         href="https://agency.ndhnet.com"
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex flex-col gap-4 rounded-xl border border-tech/20 bg-[linear-gradient(100deg,rgba(34,211,238,.07),rgba(15,23,42,.18))] p-5 transition hover:border-tech/40 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+        className="group flex flex-col gap-4 rounded-xl border border-tech/20 bg-tech/5 p-5 transition hover:border-tech/40 sm:flex-row sm:items-center sm:justify-between sm:p-6"
       >
         <div>
           <p className="font-mono text-[10px] tracking-[.15em] text-tech uppercase">
@@ -228,8 +207,7 @@ export function AgencyBanner() {
             Don't want to manage freelancers yourself?
           </h2>
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Have NDH Agency engineer your website with dedicated project management and milestone
-            payments.
+            Explore website design and software engineering with the NDH Agency team.
           </p>
         </div>
         <span className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-tech">

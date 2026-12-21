@@ -125,8 +125,6 @@ function Index() {
       />
 
       <main className="flex-1">
-        <LiveSources feedError={data.feedError} fetchedAt={data.fetchedAt} now={now} />
-        <EcosystemStrip />
         <Hero
           activeToday={stats.activeToday}
           averageBudget={stats.averageBudget}
@@ -135,7 +133,8 @@ function Index() {
           currency={currency}
           feedError={data.feedError}
         />
-        <ProProof gigs={data.gigs} now={now} feedError={data.feedError} />
+        <LiveSources feedError={data.feedError} fetchedAt={data.fetchedAt} now={now} />
+        <EcosystemStrip />
 
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[300px_minmax(0,1fr)]">
           <aside className="lg:sticky lg:top-20 lg:self-start">
@@ -183,6 +182,7 @@ function Index() {
             )}
           </section>
         </div>
+        <ProProof gigs={data.gigs} now={now} feedError={data.feedError} />
         <AgencyBanner />
       </main>
 

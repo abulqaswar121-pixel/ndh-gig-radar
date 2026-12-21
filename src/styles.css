@@ -76,6 +76,10 @@
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
   --color-tech: var(--tech);
+  --color-brand-tile: var(--brand-tile);
+  --color-sector: var(--sector);
+  --color-sector-foreground: var(--sector-foreground);
+  --shadow-brand: var(--shadow-brand);
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --shadow-featured: var(--shadow-featured);
@@ -108,6 +112,11 @@
   --warning: oklch(0.7686 0.1647 70.1);
   --warning-foreground: oklch(0.1829 0.0406 259.3);
   --tech: oklch(0.7148 0.1257 215.2);
+  --brand-tile: oklch(0.2317 0.073 262.3);
+  --sector: oklch(1 0 0);
+  --sector-foreground: oklch(0.217 0.047 257.3);
+  --shadow-brand: 0 10px 22px -12px color-mix(in oklab, var(--tech) 35%, transparent);
+  --gradient-hero: radial-gradient(ellipse at 85% 0%, color-mix(in oklab, var(--tech) 12%, transparent), transparent 55%), radial-gradient(ellipse at 10% 0%, color-mix(in oklab, var(--success) 7%, transparent), transparent 50%);
   --chart-1: oklch(0.6959 0.1491 162.5);
   --chart-2: oklch(0.7686 0.1647 70.1);
   --chart-3: oklch(0.6 0.118 184.704);
@@ -124,6 +133,10 @@
   --shadow-featured:
     0 0 0 1px color-mix(in oklab, var(--warning) 55%, transparent),
     0 12px 40px -18px color-mix(in oklab, var(--warning) 45%, transparent);
+}
+
+.radar-hero {
+  background-image: var(--gradient-hero);
 }
 
 @layer base {

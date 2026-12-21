@@ -24,14 +24,15 @@ export function Hero({ activeToday, averageBudget, fetchedAt, now, currency, fee
   ];
 
   return (
-    <section className="relative overflow-hidden border-b border-border bg-[radial-gradient(ellipse_at_20%_0%,rgba(16,185,129,.09),transparent_45%)]">
+    <section className="radar-hero relative overflow-hidden border-b border-border">
       <div className="mx-auto max-w-7xl px-4 pt-10 pb-8 sm:px-6 sm:pt-14">
+        <p className="mb-4 flex items-center gap-2 font-mono text-[10px] tracking-[.16em] text-tech uppercase"><span className="h-px w-6 bg-tech" /> The opportunity desk · Najeeb Digital Hub</p>
         <h1 className="max-w-3xl text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-[2.6rem]">
           Real-Time Global Web Design &amp; AI-Builder Gigs.
         </h1>
         <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-          Aggregated every 10 minutes from Freelancer, Contra, Reddit, RemoteOK, and verified
-          clients—so you apply before the crowd.
+          One focused board for Lovable, Webflow, WordPress, React and more. Find your stack,
+          compare budgets, and open the original listing when you're ready to apply.
         </p>
 
         <dl className="mt-8 grid grid-cols-1 divide-y divide-border overflow-hidden rounded-lg border border-border bg-card sm:grid-cols-3 sm:divide-x sm:divide-y-0">

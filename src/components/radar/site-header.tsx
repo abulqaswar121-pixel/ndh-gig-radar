@@ -51,8 +51,8 @@ export function SiteHeader({ onPostGig, onUpgrade, onAuth, currency, onCurrencyC
         className="h-8 appearance-none rounded-md border border-border bg-card py-1 pl-2.5 pr-7 font-mono text-[11px] font-medium text-foreground outline-none transition hover:border-input focus:ring-2 focus:ring-ring"
       >
         {LANGUAGES.map((item) => (
-          <option key={item} value={item}>
-            {item}
+          <option key={item} value={item} disabled={item !== "EN"}>
+            {item === "EN" ? "EN" : `${item} · coming soon`}
           </option>
         ))}
       </select>
@@ -66,7 +66,7 @@ export function SiteHeader({ onPostGig, onUpgrade, onAuth, currency, onCurrencyC
 
   return (
     <>
-      <div className="border-b border-border/70 bg-[#071224] px-4 py-1.5 sm:px-6">
+      <div className="border-b border-border/70 bg-background px-4 py-1.5 sm:px-6">
         <div className="mx-auto max-w-7xl">
           <a
             href="https://ndhnet.com"
@@ -86,10 +86,10 @@ export function SiteHeader({ onPostGig, onUpgrade, onAuth, currency, onCurrencyC
             className="flex min-w-0 items-center gap-2.5 sm:gap-3"
             aria-label="NDH Radar home"
           >
-            <span className="relative grid size-[42px] shrink-0 place-items-center rounded-[11px] border border-tech/25 bg-[#091B3F] shadow-[0_8px_24px_-14px_rgba(6,182,212,.42)]">
-              <NdhGatewayMark className="size-[27px] text-cyan-100" />
-              <span className="absolute -right-[6px] -bottom-[5px] grid size-5 place-items-center rounded-full border border-white bg-white text-[#0A1A30] shadow-[0_2px_8px_rgba(0,0,0,.35)]">
-                <SectorSignalMark className="size-[15px]" />
+            <span className="relative grid size-[42px] shrink-0 place-items-center rounded-[9px] border border-tech/25 bg-brand-tile shadow-brand">
+              <NdhGatewayMark className="size-[38px] object-contain" />
+              <span className="absolute -right-[6px] -bottom-[5px] grid size-5 place-items-center rounded-md border-2 border-brand-tile bg-sector text-sector-foreground">
+                <SectorSignalMark className="size-3" />
               </span>
             </span>
             <span className="min-w-0">
@@ -241,7 +241,7 @@ export function SiteHeader({ onPostGig, onUpgrade, onAuth, currency, onCurrencyC
           </div>
           <div className="absolute inset-x-5 bottom-5 rounded-lg border border-success/15 bg-success/[.04] p-3">
             <p className="flex items-center gap-2 text-xs text-success">
-              <LiveDot /> All systems operational
+              <LiveDot /> NDH Radar · Gig board
             </p>
             <p className="mt-1 text-[10px] text-muted-foreground">
               Part of the Najeeb Digital Hub ecosystem
